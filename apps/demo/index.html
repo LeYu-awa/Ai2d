@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AI2D runtime demo for PSD-like layered 2D character animation with JSON control points."
+    />
+    <title>AI2D Layered Character Runtime</title>
+  </head>
+  <body>
+    <main class="shell" aria-labelledby="pageTitle">
+      <section class="hero">
+        <div class="hero-kicker">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <p class="eyebrow">AI-native 2D animation compiler</p>
+        </div>
+        <h1 id="pageTitle">Layered PSD characters, animated by JSON.</h1>
+        <p class="lede">
+          AI2D turns character art layers into a browser-ready Canvas runtime with controllable breath,
+          blink, mouth, emotion and pointer-driven pose signals.
+        </p>
+
+        <div class="hero-grid" aria-label="Runtime highlights">
+          <article>
+            <strong>05</strong>
+            <span>runtime layers</span>
+          </article>
+          <article>
+            <strong>30fps</strong>
+            <span>canvas loop</span>
+          </article>
+          <article>
+            <strong>PSD</strong>
+            <span>layer-first pipeline</span>
+          </article>
+        </div>
+
+        <section class="control-dock" aria-labelledby="controlsTitle">
+          <div class="section-heading">
+            <span>01</span>
+            <h2 id="controlsTitle">Live controls</h2>
+          </div>
+          <div class="actions" role="group" aria-label="Animation controls">
+            <button id="breathBtn" type="button" data-action="breath">Breath loop</button>
+            <button id="blinkBtn" type="button" data-action="blink">Blink</button>
+            <button id="mouthBtn" type="button" data-action="mouth">Mouth open</button>
+          </div>
+          <div class="emotion-panel">
+            <label for="emotionInput">Emotion preset</label>
+            <div class="emotion-row">
+              <input id="emotionInput" value="happy" aria-label="Emotion" placeholder="happy / sad / surprise / angry" />
+              <button id="emotionBtn" type="button">Apply</button>
+            </div>
+            <div class="emotion-chips" role="group" aria-label="Emotion presets">
+              <button type="button" class="chip is-active" data-emotion="happy">Happy</button>
+              <button type="button" class="chip" data-emotion="sad">Sad</button>
+              <button type="button" class="chip" data-emotion="surprise">Surprise</button>
+              <button type="button" class="chip" data-emotion="angry">Angry</button>
+            </div>
+          </div>
+          <p class="hint">Tip: move across the stage to bend gaze, or press Space for mouth motion.</p>
+        </section>
+      </section>
+
+      <section class="stage-column" aria-labelledby="stageTitle">
+        <div class="stage-topline">
+          <div>
+            <p class="eyebrow">Selected open layered reference</p>
+            <h2 id="stageTitle">Clara-style PSD layer stack</h2>
+          </div>
+          <a class="asset-link" href="https://memmoxt.itch.io/clara-character-sprite" target="_blank" rel="noreferrer">
+            Asset source
+          </a>
+        </div>
+
+        <div class="stage-card">
+          <div class="stage-orbit orbit-one" aria-hidden="true"></div>
+          <div class="stage-orbit orbit-two" aria-hidden="true"></div>
+          <canvas id="stage" width="600" height="800" aria-label="AI2D layered character preview"></canvas>
+          <div class="layer-stack" aria-label="Character layer stack">
+            <span>Body</span>
+            <span>Head</span>
+            <span>Eyes</span>
+            <span>Mouth</span>
+            <span>Mesh</span>
+          </div>
+        </div>
+
+        <div class="status-board" aria-live="polite">
+          <article>
+            <span>Frame cost</span>
+            <strong id="frameCost">-- ms</strong>
+          </article>
+          <article>
+            <span>Scene status</span>
+            <strong id="sceneStatus">loading runtime</strong>
+          </article>
+        </div>
+
+        <div class="audit-grid" aria-label="Optimization summary">
+          <article>
+            <span>Functionality</span>
+            <p>Grouped controls, presets, keyboard hint and visible runtime feedback.</p>
+          </article>
+          <article>
+            <span>Visual system</span>
+            <p>Layered stage, warm editorial palette and character asset context.</p>
+          </article>
+          <article>
+            <span>Adaptation</span>
+            <p>Fluid type, compact controls and safe mobile stacking from 320px up.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

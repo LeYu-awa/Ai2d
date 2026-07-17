@@ -1,0 +1,24 @@
+{
+  "name": "ai2d",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-native 2D character animation compiler and Canvas runtime.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:runtime": "npm --workspace @ai2d/runtime run build",
+    "build:cli": "npm --workspace @ai2d/cli run build",
+    "build:demo": "npm --workspace ai2d-demo run build",
+    "dev": "npm --workspace ai2d-demo run dev",
+    "typecheck": "tsc -b packages/runtime packages/cli apps/demo"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "typescript": "^5.5.4",
+    "vite": "^5.3.4"
+  }
+}

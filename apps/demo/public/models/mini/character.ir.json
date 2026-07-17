@@ -1,0 +1,185 @@
+{
+  "formatVersion": "ai2d-v0.1",
+  "name": "ai2d-mini",
+  "width": 600,
+  "height": 800,
+  "layers": [
+    {
+      "id": "body",
+      "name": "Body",
+      "texture": "body.svg",
+      "textureFormat": "svg",
+      "width": 600,
+      "height": 800,
+      "zIndex": 0,
+      "originX": 0.5,
+      "originY": 0.5,
+      "blendMode": "normal",
+      "opacity": 1,
+      "transform": { "x": 300, "y": 400, "scaleX": 1, "scaleY": 1, "rotation": 0 }
+    },
+    {
+      "id": "head",
+      "name": "Head",
+      "texture": "head.svg",
+      "textureFormat": "svg",
+      "width": 240,
+      "height": 260,
+      "zIndex": 1,
+      "originX": 0.5,
+      "originY": 0.8,
+      "blendMode": "normal",
+      "opacity": 1,
+      "transform": { "x": 300, "y": 298, "scaleX": 1, "scaleY": 1, "rotation": 0 },
+      "mesh": {
+        "cols": 4,
+        "rows": 4,
+        "vertices": [
+          [0, 0], [0.33, 0], [0.66, 0], [1, 0],
+          [0, 0.33], [0.33, 0.33], [0.66, 0.33], [1, 0.33],
+          [0, 0.66], [0.33, 0.66], [0.66, 0.66], [1, 0.66],
+          [0, 1], [0.33, 1], [0.66, 1], [1, 1]
+        ]
+      }
+    },
+    {
+      "id": "eyes-open",
+      "name": "Eyes Open",
+      "texture": "eyes-open.svg",
+      "textureFormat": "svg",
+      "width": 160,
+      "height": 40,
+      "zIndex": 2,
+      "originX": 0.5,
+      "originY": 0.5,
+      "blendMode": "normal",
+      "opacity": 1,
+      "transform": { "x": 300, "y": 248, "scaleX": 1, "scaleY": 1, "rotation": 0, "opacity": 1 }
+    },
+    {
+      "id": "eyes-closed",
+      "name": "Eyes Closed",
+      "texture": "eyes-closed.svg",
+      "textureFormat": "svg",
+      "width": 160,
+      "height": 40,
+      "zIndex": 3,
+      "originX": 0.5,
+      "originY": 0.5,
+      "blendMode": "normal",
+      "opacity": 0,
+      "transform": { "x": 300, "y": 248, "scaleX": 1, "scaleY": 1, "rotation": 0, "opacity": 0 }
+    },
+    {
+      "id": "mouth",
+      "name": "Mouth",
+      "texture": "mouth.svg",
+      "textureFormat": "svg",
+      "width": 90,
+      "height": 50,
+      "zIndex": 4,
+      "originX": 0.5,
+      "originY": 0.5,
+      "blendMode": "normal",
+      "opacity": 1,
+      "transform": { "x": 300, "y": 292, "scaleX": 1, "scaleY": 0.25, "rotation": 0 }
+    }
+  ],
+  "controlPoints": [
+    {
+      "id": "headTilt",
+      "label": "Head tilt",
+      "range": [-1, 1],
+      "defaultValue": 0,
+      "influences": {
+        "head": {
+          "0": [[-0.02, 0.02]],
+          "1": [[-0.01, 0.01]],
+          "2": [[0.01, -0.01]],
+          "3": [[0.02, -0.02]],
+          "12": [[-0.02, 0.02]],
+          "15": [[0.02, -0.02]]
+        }
+      }
+    },
+    {
+      "id": "lookX",
+      "label": "Look X",
+      "range": [-1, 1],
+      "defaultValue": 0,
+      "influences": {
+        "head": {
+          "0": [[-0.015, 0]],
+          "4": [[-0.01, 0]],
+          "8": [[-0.01, 0]],
+          "3": [[0.015, 0]],
+          "7": [[0.01, 0]],
+          "11": [[0.01, 0]]
+        }
+      }
+    },
+    { "id": "blink", "label": "Blink", "range": [0, 1], "defaultValue": 0, "influences": {} },
+    { "id": "mouthOpen", "label": "Mouth open", "range": [0, 1], "defaultValue": 0, "influences": {} },
+    { "id": "breath", "label": "Breath", "range": [0, 1], "defaultValue": 0, "influences": {} }
+  ],
+  "animations": [
+    {
+      "id": "breath",
+      "name": "Breath",
+      "duration": 4000,
+      "loop": true,
+      "keyframes": [
+        {
+          "time": 0,
+          "controlPoints": { "breath": 0, "blink": 0, "mouthOpen": 0, "headTilt": 0, "lookX": 0 },
+          "transforms": {
+            "body": { "x": 300, "y": 400, "scaleX": 1, "scaleY": 1 },
+            "head": { "x": 300, "y": 298, "rotation": 0 }
+          },
+          "easing": "easeInOut"
+        },
+        {
+          "time": 2000,
+          "controlPoints": { "breath": 1, "blink": 0, "mouthOpen": 0, "headTilt": 0.4, "lookX": 0 },
+          "transforms": {
+            "body": { "x": 300, "y": 408, "scaleX": 1.015, "scaleY": 1.01 },
+            "head": { "x": 300, "y": 304, "rotation": 1.2 }
+          },
+          "easing": "easeInOut"
+        },
+        {
+          "time": 4000,
+          "controlPoints": { "breath": 0, "blink": 0, "mouthOpen": 0, "headTilt": 0, "lookX": 0 },
+          "transforms": {
+            "body": { "x": 300, "y": 400, "scaleX": 1, "scaleY": 1 },
+            "head": { "x": 300, "y": 298, "rotation": 0 }
+          },
+          "easing": "easeInOut"
+        }
+      ]
+    },
+    {
+      "id": "blink",
+      "name": "Blink",
+      "duration": 180,
+      "loop": false,
+      "keyframes": [
+        { "time": 0, "controlPoints": { "blink": 0 }, "transforms": { "eyes-open": { "x": 300, "y": 248, "scaleY": 1, "opacity": 1 }, "eyes-closed": { "x": 300, "y": 248, "scaleY": 1, "opacity": 0 } } },
+        { "time": 90, "controlPoints": { "blink": 1 }, "transforms": { "eyes-open": { "x": 300, "y": 248, "scaleY": 0.1, "opacity": 0 }, "eyes-closed": { "x": 300, "y": 248, "scaleY": 1, "opacity": 1 } } },
+        { "time": 180, "controlPoints": { "blink": 0 }, "transforms": { "eyes-open": { "x": 300, "y": 248, "scaleY": 1, "opacity": 1 }, "eyes-closed": { "x": 300, "y": 248, "scaleY": 1, "opacity": 0 } } }
+      ]
+    },
+    {
+      "id": "mouth",
+      "name": "Mouth open",
+      "duration": 320,
+      "loop": false,
+      "keyframes": [
+        { "time": 0, "controlPoints": { "mouthOpen": 0 }, "transforms": { "mouth": { "x": 300, "y": 292, "scaleX": 1, "scaleY": 0.25 } } },
+        { "time": 160, "controlPoints": { "mouthOpen": 1 }, "transforms": { "mouth": { "x": 300, "y": 286, "scaleX": 1, "scaleY": 1 } } },
+        { "time": 320, "controlPoints": { "mouthOpen": 0 }, "transforms": { "mouth": { "x": 300, "y": 292, "scaleX": 1, "scaleY": 0.25 } } }
+      ]
+    }
+  ],
+  "defaultAnimation": "breath"
+}
